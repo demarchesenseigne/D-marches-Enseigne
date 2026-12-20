@@ -114,6 +114,7 @@ test('notification follows storage, retries with same key and preserves data on 
    assert.equal(calls.length,count);
    const call=calls.at(-1);
    assert.equal(call.url,'https://api.resend.com/emails');
+   assert.equal(call.redirect,'manual');
    const body=JSON.parse(call.body);
    assert.equal(body.reply_to,'qa@example.test');
    assert.deepEqual(body.to,['demarchesenseigne@gmail.com']);

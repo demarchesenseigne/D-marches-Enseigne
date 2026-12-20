@@ -39,15 +39,15 @@ export async function notify(row,key) {
       for(let attempt=0;attempt<2;attempt++) {
         try {
           const response=await fetch('https://api.resend.com/emails',{
-            method:'POST', redirect:'error', signal:AbortSignal.timeout(6000),
-            headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',
+            method:'POST', redirect:'manual', signal:AbortSignal.timeout(6000),
+            headers:{Authorization:'Bearer '+key.trim(),'Content-Type':'application/json',
               'Idempotency-Key':'demande/'+id},
             body
           });
           if(response.ok)return;
           reason=response.status;
           if(reason!==429 && reason<500)break;
-        } catch { reason='network'; }
+        } catch (error) { reason=error instanceof TypeError?'request_type':'network'; }
         if(!attempt)await new Promise(resolve=>setTimeout(resolve,1100));
       }
     }
