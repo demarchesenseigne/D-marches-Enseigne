@@ -120,7 +120,7 @@ test('notification follows storage, retries with same key and preserves data on 
    const row=sql.prepare('SELECT * FROM demandes WHERE upper(substr(id,1,8))=?').get(reference);
    assert.ok(files.has(row.id+'/0'));
    assert.equal(call.headers['Idempotency-Key'],'demande/'+row.id);
-   for(const value of [reference,row.nom,row.email,row.adresse,row.prestations,row.message,'plan.pdf','https://demarchesenseigne.fr/demandes'])assert.ok(body.text.includes(value));
+   for(const value of [reference,row.nom,row.email,row.adresse,row.prestations,row.message,row.id+'/0','plan.pdf','https://demarchesenseigne.fr/demandes'])assert.ok(body.text.includes(value));
  }
  assert.deepEqual(calls[0].headers,calls[1].headers);
  assert.equal(calls[0].body,calls[1].body);

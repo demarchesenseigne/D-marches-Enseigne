@@ -5,7 +5,7 @@ function message([id, created, name, email, address, mode, services, other, note
     dateStyle:'long', timeStyle:'long', timeZone:'Europe/Paris'
   }).format(created);
   const documents = JSON.parse(files).map((file,i) =>
-    (i+1)+'. '+file.title+' ('+file.type.toUpperCase()+')');
+    (i+1)+'. '+file.title+' ('+file.type.toUpperCase()+') — R2 : '+id+'/'+i);
   // Plain text only. Never derive links from the incoming Host header.
   return {
     from:'Démarches Enseigne <notifications@mail.demarchesenseigne.fr>',
@@ -22,8 +22,8 @@ function message([id, created, name, email, address, mode, services, other, note
       '', 'MESSAGE DU CLIENT', note || 'Aucun message',
       '', 'PIÈCES JOINTES', documents.join('\n') || 'Aucune',
       ...(documents.length ? [
-        'Accès réservé à l’administrateur. Connectez-vous et recherchez la référence ci-dessus.',
-        'https://demarchesenseigne.fr/demandes'
+        'Accès privé : connectez-vous à Cloudflare, ouvrez R2 puis demarches-enseigne-files et recherchez la clé indiquée pour chaque fichier.',
+        'Si votre espace administrateur est activé : https://demarchesenseigne.fr/demandes'
       ] : [])
     ].join('\n')
   };
