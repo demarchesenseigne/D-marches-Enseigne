@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "demarches-enseigne",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "13c6429e-3770-40ca-8f02-7eddc9d98cc6",
       "migrations_dir": "original-sites/drizzle"
     }
   ],
