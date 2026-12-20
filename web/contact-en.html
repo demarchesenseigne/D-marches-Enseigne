@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Démarches Enseigne</title>
+<meta name="description" content="Tell us a little about your project for a quote or ask us a question.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="fr" href="contact.html">
+<link rel="alternate" hreflang="en" href="contact-en.html">
+<link rel="alternate" hreflang="zh" href="contact-zh.html">
+<link rel="alternate" hreflang="tr" href="contact-tr.html">
+<link rel="alternate" hreflang="ar" href="contact-ar.html">
+<link rel="icon" type="image/svg+xml" href="symbole.svg">
+<link rel="preload" href="fonts/dm-sans-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="pricing.css">
+<link rel="stylesheet" href="contact.css">
+<script src="interaction.js" defer></script>
+<script src="contact.js" defer></script>
+</head>
+<body id="accueil" class="inquiry">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a href="en.html" class="logo" aria-label="Démarches Enseigne · Home" dir="ltr"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M1 0h22a24 24 0 0 1 0 48H1Z" fill="#3670ff"/><path fill="#fff" d="M10 8h24l3 6.5a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0ZM11 22h22v6H11ZM11 32h25v7H11Z"/><path fill="#f9d601" d="M26 33.5h8.5v4H26Z"/></svg><span>Démarches<br>Enseigne</span></a>
+<nav id="menu" aria-label="Menu"><a href="en.html" >Home</a><a href="prestations-et-tarifs-en.html" >Services and pricing</a><a href="en.html#commande" >How to order</a><a href="en.html#faq" >FAQ</a><a href="contact-en.html" class="current" aria-current="page">Contact</a></nav>
+<div class="tools">
+<div class="languages" dir="ltr"><button class="locale" type="button" aria-controls="langs" aria-expanded="false" aria-label="Language · English"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><ellipse cx="12" cy="12" rx="4.3" ry="9.75"/><path d="M2.5 12h19"/></svg>EN<svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="langs" hidden><a href="contact.html" lang="fr" hreflang="fr">Français</a><a href="contact-en.html" lang="en" hreflang="en" aria-current="page">English<svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></a><a href="contact-zh.html" lang="zh" hreflang="zh">中文</a><a href="contact-tr.html" lang="tr" hreflang="tr">Türkçe</a><a href="contact-ar.html" lang="ar" hreflang="ar">العربية</a></div></div>
+<a class="btn black" href="contact-en.html"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.5" width="19.8" height="15" rx="2.3"/><path d="m3.3 6.2 8.7 6.7 8.7-6.7"/></svg>Contact</a>
+<button id="menuBtn" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+</div></div></header>
+<main id="main">
+<div class="wrap contact-grid">
+ <aside><h1>Contact<em>.</em></h1>
+ <p>Tell us a little about your project for a quote or ask us a question.</p>
+ <div class="reply"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/></svg><strong>Reply within 24 hours</strong></div>
+ <a class="address-link" href="mailto:demarchesenseigne@gmail.com"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.5" width="19.8" height="15" rx="2.3"/><path d="m3.3 6.2 8.7 6.7 8.7-6.7"/></svg><span dir="ltr">demarchesenseigne@gmail.com</span></a>
+ <img class="shop-art" src="visuels/enseigne-store-devanture.svg" width="360" height="236" alt="">
+ </aside>
+ <div class="sheet">
+ <form id="request" method="post" action="/api/demande" enctype="multipart/form-data">
+ <h2>Let’s discuss your project.</h2>
+ <div class="person"><label>Full name<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
+ <label>Email address<input type="email" name="email" dir="ltr" autocomplete="email" maxlength="254" pattern=".+@.+\..+" required></label></div>
+ <label>Shop address<input name="address" autocomplete="street-address" maxlength="300" required placeholder="Street, postcode and town" pattern=".*\S.*"></label>
+ <fieldset class="modes"><legend>Level of support</legend>
+ <div><label class="choice"><input required type="radio" name="mode" value="plans"><span>Drawings only</span></label><label class="choice"><input required type="radio" name="mode" value="depot"><span>Drawings, filing and follow-up</span></label></div>
+ </fieldset>
+ <fieldset class="choices"><legend>Your project</legend>
+ <div class="primary-grid"><label class="choice"><input type="checkbox" name="project" value="s0" ><span>Signage</span></label><label class="choice"><input type="checkbox" name="project" value="s1" ><span>Shopfront</span></label><label class="choice"><input type="checkbox" name="project" value="s2" ><span>Retractable awning</span></label><label class="choice"><input type="checkbox" name="project" value="s3" ><span>Terrace</span></label></div>
+ <div class="facade-count" hidden><label><span></span><input type="number" min="1" max="9999" value="1"></label></div>
+ <details class="more" id="group-1"><summary><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3l18 18H3Zm4-4v-4l4 4H7ZM12 8l5-5 3 3-5 5-4 1 1-4Zm3-3 3 3"/></svg>Individual drawings<span class="selection"></span><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><label class="choice"><input type="checkbox" name="project" value="plan-0" ><span>Dimensioned elevation – Proposed shopfront</span><bdi dir="ltr">190 € incl. tax</bdi></label><label class="choice"><input type="checkbox" name="project" value="plan-1" ><span>Dimensioned shopfront plan</span><bdi dir="ltr">190 € incl. tax</bdi></label><label class="choice"><input type="checkbox" name="project" value="plan-2" ><span>Before-and-after photomontage</span><bdi dir="ltr">99 € incl. tax</bdi></label></details>
+ <details class="more" id="group-2"><summary><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Packages<span class="selection"></span><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><label class="choice"><input type="checkbox" name="project" value="pack-0" data-parts="0,2"><span>Signage + Retractable awning</span><bdi dir="ltr">780 € incl. tax</bdi></label><label class="choice"><input type="checkbox" name="project" value="pack-1" data-parts="0,1"><span>Signage + Shopfront</span><bdi dir="ltr">880 € incl. tax</bdi></label><label class="choice"><input type="checkbox" name="project" value="pack-2" data-parts="0,2,1"><span>Signage + Retractable awning + Shopfront</span><bdi dir="ltr">1 050 € incl. tax</bdi></label></details>
+ <div class="other"><label class="choice"><input type="checkbox" name="project" value="other" ><span>Other request</span></label><label hidden><span class="visually-hidden">Briefly describe what you need.</span><input name="other" placeholder="Briefly describe what you need." maxlength="600" pattern=".*\S.*" disabled></label></div>
+ <p class="helper">Individual drawings exclude filing. Packages include filing and follow-up.</p>
+ <p id="project-error" role="alert" hidden>Choose a service or select “Other request”.</p></fieldset>
+ <fieldset class="attachments"><legend>Photos and documents <small>Optional</small></legend>
+ <div class="upload-grid"><div class="upload"><h3>Current shopfront photo</h3><p>One recent front view of the entire shopfront.</p>
+ <label class="attach"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Add a photo<input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" ></label>
+ <ul aria-live="polite"></ul></div><div class="upload"><h3>Supporting documents</h3><p>Sign design, materials, dimensions, sketch or council letter.</p>
+ <label class="attach"><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11 11 20a6 6 0 0 1-8-8L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10"/></svg>Attach files<input id="docs" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf" multiple></label>
+ <ul aria-live="polite"></ul></div></div>
+ <p class="helper">JPG, PNG, WebP, HEIC, PDF · 1 photo and up to 5 documents · 20 MB total</p>
+ <p id="file-error" role="alert" hidden>Check the file types and sizes.</p></fieldset>
+ <label>Message or question <small>Optional</small><textarea name="message" rows="3" maxlength="2000" placeholder="Any details, deadlines or questions?"></textarea></label>
+ <p role="alert" id="api-error" hidden>We could not send your request. Try again or email us.</p>
+ <div class="final"><button type="submit" class="btn yellow">Send my request</button><p class="helper">We only use this information to review your request and contact you.</p></div>
+ </form>
+ <div id="received" tabindex="-1" hidden><svg aria-hidden="true" focusable="false" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><h2>Request received</h2><p>We’ll reply by email within 24 hours.</p><p><strong dir="ltr"></strong></p><a class="btn clear" href="contact-en.html">New request</a></div>
+ </div></div>
+
+</main>
+<footer><div class="wrap foot"><a href="en.html" class="logo" aria-label="Démarches Enseigne · Home" dir="ltr"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M1 0h22a24 24 0 0 1 0 48H1Z" fill="#3670ff"/><path fill="#fff" d="M10 8h24l3 6.5a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0ZM11 22h22v6H11ZM11 32h25v7H11Z"/><path fill="#f9d601" d="M26 33.5h8.5v4H26Z"/></svg><span>Démarches<br>Enseigne</span></a><div><a href="prestations-et-tarifs-en.html" >Services and pricing</a><a href="en.html#commande" >How to order</a><a href="en.html#faq" >FAQ</a><a href="contact-en.html" class="current" aria-current="page">Contact</a></div></div></footer>
+<script id="data" type="application/json">{"faces":["# façade","# façades"],"tax":"incl. tax","c":{"title":"Let’s discuss your project.","intro":"Tell us a little about your project for a quote or ask us a question.","name":"Full name","email":"Email address","address":"Shop address","addressHint":"Street, postcode and town","services":"Your project","mode":"Level of support","modeNote":"Individual drawings exclude filing. Packages include filing and follow-up.","extra":"Other request","extraHint":"Briefly describe what you need.","files":"Photos and documents","photo":"Current shopfront photo","photoHint":"One recent front view of the entire shopfront.","docs":"Supporting documents","docHint":"Sign design, materials, dimensions, sketch or council letter.","notes":"Message or question","question":"Any details, deadlines or questions?","send":"Send my request","privacy":"We only use this information to review your request and contact you.","invalid":"Choose a service or select “Other request”.","size":"Check the file types and sizes.","fail":"We could not send your request. Try again or email us.","done":"Request received","reply":"We’ll reply by email within 24 hours.","again":"New request","sending":"Sending…","photoAdd":"Add a photo","docsAdd":"Attach files","remove":"Remove","optional":"Optional","duration":"3 to 7 working days","cta1":"Choose drawings only","cta2":"Include filing","cta3":"Choose this document","cta4":"Choose this package","cta5":"Contact us"},"services":["Signage","Shopfront","Retractable awning","Terrace"],"counter":["Number of façades","Remove a façade","Add a façade"]}</script>
+</body></html>

@@ -1,0 +1,11 @@
+import { cp, mkdir, readdir, copyFile, rm } from 'node:fs/promises';
+const root = new URL('../', import.meta.url);
+const out = new URL('web/', root);
+await rm(out, { recursive:true, force:true });
+await mkdir(out, {recursive:true});
+await cp(new URL('original-sites/public/',root),out,{recursive:true});
+const src = new URL('original-sites/src/',root);
+const pages = (await readdir(src)).filter(n=>n.endsWith('.html')).sort();
+if(pages.length!==15) throw Error('Expected all fifteen published pages; found '+pages.length);
+for(const page of pages) await copyFile(new URL(page,src), new URL(page,out));
+console.log('Copied '+pages.length+' published HTML pages and all public assets without modification.');
