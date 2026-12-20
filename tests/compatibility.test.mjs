@@ -88,3 +88,45 @@ test('invalid file type and cross-origin request rejected; no extra record',asyn
  assert.equal((await post(payload(),{origin:'https://another.example.test'})).status,403);
  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM demandes').get().n,1);
 });
+
+test('notification follows storage, retries with same key and preserves data on rejection',async t=>{
+ const calls=[], logs=[];
+ t.mock.method(console,'error',(...args)=>logs.push(args));
+ t.mock.method(globalThis,'fetch',async(url,init)=>{
+   calls.push({url,...init});
+   return new Response(null,{status:[503,200,401][calls.length-1]});
+ });
+ const submit=async(bindings)=>{
+   const data=payload();
+   data.append('docs',new File(['%PDF-1.4'],'plan.pdf'));
+   const pending=[];
+   const res=await worker.fetch(new Request(URLbase+'/api/demande',{
+     method:'POST',headers:{origin:URLbase,'x-demande':'1'},body:data
+   }),bindings,{waitUntil:task=>pending.push(task)});
+   await Promise.all(pending);
+   return res;
+ };
+ const bindings={...env,RESEND_API_KEY:crypto.randomUUID()};
+ for(const count of [2,3]){
+   const res=await submit(bindings);
+   assert.equal(res.status,201);
+   const {reference}=await res.json();
+   assert.equal(calls.length,count);
+   const call=calls.at(-1);
+   assert.equal(call.url,'https://api.resend.com/emails');
+   const body=JSON.parse(call.body);
+   assert.equal(body.reply_to,'qa@example.test');
+   assert.deepEqual(body.to,['demarchesenseigne@gmail.com']);
+   const row=sql.prepare('SELECT * FROM demandes WHERE upper(substr(id,1,8))=?').get(reference);
+   assert.ok(files.has(row.id+'/0'));
+   assert.equal(call.headers['Idempotency-Key'],'demande/'+row.id);
+   for(const value of [reference,row.nom,row.email,row.adresse,row.prestations,row.message,row.id+'/0','plan.pdf','https://demarchesenseigne.fr/demandes'])assert.ok(body.text.includes(value));
+ }
+ assert.deepEqual(calls[0].headers,calls[1].headers);
+ assert.equal(calls[0].body,calls[1].body);
+ assert.equal(logs.length,1);
+ assert.equal(logs[0][1].reason,401);
+ assert.ok(!JSON.stringify(logs).includes(bindings.RESEND_API_KEY));
+ assert.equal((await submit({...bindings,DB:{}})).status,503);
+ assert.equal(calls.length,3);
+});

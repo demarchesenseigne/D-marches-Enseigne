@@ -1,6 +1,5 @@
-// Portability adapter. Published page bytes and request-handling business logic
-// are retained under original-sites/. Never trust incoming Sites identity headers.
-import {handleRequest} from '../original-sites/worker/requests.mjs';
+import {notify} from './notify.mjs';
+import {handleRequest} from './requests.mjs';
 const owner = 'verified-admin@local.invalid';
 const noStore = {'cache-control':'private, no-store', 'x-content-type-options':'nosniff'};
 const adminResponse=(status,message,extra={})=>new Response(message,{status,headers:{
@@ -28,7 +27,7 @@ async function authenticate(req,env){
 const names=['index','en','zh','tr','ar','contact','contact-en','contact-zh','contact-tr','contact-ar','prestations-et-tarifs','prestations-et-tarifs-en','prestations-et-tarifs-zh','prestations-et-tarifs-tr','prestations-et-tarifs-ar'];
 const pages=new Set(names.map(n=>'/'+n));
 export default {
-  async fetch(req,env){
+  async fetch(req,env,ctx){
     const url=new URL(req.url);
     const path=url.pathname;
     if(path==='/demandes'||path==='/api/document'||path.startsWith('/api/')){
@@ -46,7 +45,11 @@ export default {
         h.set('oai-authenticated-user-id','cloudflare-admin');
         return handleRequest(new Request(req,{headers:h}),{DB:env.DB,BUCKET:env.BUCKET,INBOX_OWNER:owner});
       }
-      return handleRequest(req,{DB:env.DB,BUCKET:env.BUCKET});
+      return handleRequest(req,{DB:env.DB,BUCKET:env.BUCKET,notify:row=>{
+        const task=notify(row,env.RESEND_API_KEY);
+        if(ctx?.waitUntil)ctx.waitUntil(task);
+        else return task;
+      }});
     }
     if(path==='/') url.pathname='/index.html';
     else if(pages.has(path))url.pathname=path+'.html';
